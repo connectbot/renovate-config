@@ -1,0 +1,49 @@
+{
+  "extends": ["config:best-practices"],
+  "minimumReleaseAge": "3 days",
+  "internalChecksFilter": "strict",
+  "packageRules": [
+    {
+      "description": "Skip the release-age delay for connectbot and kruton dependencies",
+      "matchSourceUrls": [
+        "https://github.com/connectbot/**",
+        "https://github.com/kruton/**"
+      ],
+      "minimumReleaseAge": null
+    },
+    {
+      "description": "Skip the release-age delay for connectbot and kruton package names",
+      "matchPackageNames": ["connectbot/*", "kruton/*"],
+      "minimumReleaseAge": null
+    },
+    {
+      "description": "Skip the minimum release age for ConnectBot Maven packages",
+      "matchDatasources": ["maven"],
+      "matchPackageNames": ["org.connectbot:*", "org.connectbot.*:*"],
+      "minimumReleaseAge": null
+    },
+    {
+      "description": "Keep SDK JARs pinned to the exact versions Robolectric expects for each Android API level",
+      "matchPackageNames": ["org.robolectric:android-all-instrumented"],
+      "enabled": false
+    },
+    {
+      "description": "Look up Vanniktech releases by implementation coordinates: Renovate skips Gradle plugin markers on Maven Central",
+      "matchManagers": ["gradle"],
+      "matchDatasources": ["maven"],
+      "matchDepNames": ["com.vanniktech.maven.publish"],
+      "overridePackageName": "com.vanniktech:gradle-maven-publish-plugin",
+      "registryUrls": ["https://repo.maven.apache.org/maven2"]
+    },
+    {
+      "description": "Parse Nettle GitLab release tags and skip release candidates",
+      "matchDatasources": [
+        "gitlab-tags"
+      ],
+      "matchPackageNames": [
+        "gnutls/nettle"
+      ],
+      "versioning": "regex:^nettle_(?<major>\\d+)\\.(?<minor>\\d+)(?:\\.(?<patch>\\d+))?_release_(?<build>\\d+)$"
+    }
+  ]
+}
